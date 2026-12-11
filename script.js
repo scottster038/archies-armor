@@ -1,8 +1,13 @@
 // Site settings: edit these in one place.
 const SITE = {
-  // Archie's Rare Village donation page. Every Donate button links here.
+  // Archie's donation link: the GoFundMe Pro campaign parameter Rare Village gave us.
+  // Every Donate button links here, and GoFundMe's script (donateSdkUrl) turns those
+  // links into buttons that open the donation form in a pop-up on this page.
   // While empty, Donate buttons just scroll to the Donate section.
-  donateUrl: "",
+  donateUrl: "?campaign=874655",
+  // GoFundMe Pro's embed script (from their install instructions). If GoFundMe ever
+  // gives you a different address, also update the Content-Security-Policy in index.html.
+  donateSdkUrl: "https://giving.gofundme.com/embedded/api/checkout/sdk/js/70982",
 
   // Fundraising numbers (plain numbers, no $ or commas), e.g. goal: 250000.
   // The stats, progress bar and goal amounts stay hidden until ALL THREE are set.
@@ -22,13 +27,19 @@ const SITE = {
   updatesToShow: 3,
 };
 
-// Donate buttons → Rare Village
+// Donate buttons → GoFundMe Pro donation pop-up (Rare Village's account)
 if (SITE.donateUrl) {
   document.querySelectorAll("[data-donate]").forEach((link) => {
     link.href = SITE.donateUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
   });
+  // Load GoFundMe's script only after the links above are set, because it looks for
+  // links containing "campaign=" when it starts up.
+  if (SITE.donateSdkUrl) {
+    const sdk = document.createElement("script");
+    sdk.src = SITE.donateSdkUrl;
+    sdk.async = true;
+    document.head.appendChild(sdk);
+  }
 } else {
   // No donation page yet: swap in the "opening soon" versions (marked data-donate-pending)
   // and hide the ones that assume donating works (marked data-donate-live).

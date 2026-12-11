@@ -205,14 +205,14 @@ img { max-width: 100%; height: auto; display: block; }
   box-shadow: var(--shadow-lg);
 }
 .hero-photo { position: relative; margin: 0.5rem 0 4.5rem; }
-.hero-photo img {
+.hero-photo img:not(.hero-logo) {
   display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%;
   border-radius: var(--radius); border: 3px solid var(--gold);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
 }
 .hero-logo {
   position: absolute; left: 50%; bottom: -3.75rem; transform: translateX(-50%);
-  width: 130px; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+  width: 130px; height: auto; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
 }
 .hero-card h2 { color: #fff; font-size: 1.6rem; margin-bottom: 0.5rem; }
 .hero-card p { color: #cbd5e1; font-size: 0.9rem; margin: 0; }
@@ -221,15 +221,6 @@ img { max-width: 100%; height: auto; display: block; }
 .progress-labels { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.35rem; }
 .progress { height: 12px; padding: 2px; border-radius: 999px; background: rgba(51, 65, 85, 0.8); border: 1px solid rgba(255,255,255,0.1); }
 .progress-fill { height: 100%; width: 0; border-radius: 999px; background: var(--gold-gradient); transition: width 1s ease; }
-
-/* Inline logo (matches assets/archies-armor-logo.svg) */
-.aa-shield { fill: #fff; stroke: var(--navy); stroke-width: 6; stroke-linejoin: round; }
-.aa-inner  { fill: none; stroke: var(--silver); stroke-width: 3; stroke-linejoin: round; }
-.aa-script { font-family: "Great Vibes", cursive; font-size: 112px; fill: var(--navy);
-             stroke: #fff; stroke-width: 10px; paint-order: stroke; stroke-linejoin: round; }
-.aa-caps   { font-family: "Montserrat", sans-serif; font-weight: 300; font-size: 40px; fill: var(--navy); }
-.aa-rule   { stroke: var(--silver); stroke-width: 2.5; }
-.aa-heart  { fill: var(--gold); }
 
 /* Wide screens: the photo sits beside the shield logo instead of above it.
    (Phones and tablets keep the stacked layout, with the shield overlapping the photo.) */
@@ -240,7 +231,7 @@ img { max-width: 100%; height: auto; display: block; }
     max-width: 600px;
   }
   .hero-photo { display: contents; }
-  .hero-photo img { grid-column: 1; grid-row: 1 / span 3; }
+  .hero-photo img:not(.hero-logo) { grid-column: 1; grid-row: 1 / span 3; }
   .hero-logo {
     position: static; transform: none;
     grid-column: 2; justify-self: center; align-self: end;
