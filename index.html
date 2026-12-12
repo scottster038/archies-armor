@@ -685,16 +685,19 @@
             <span class="kicker">Family Journal</span>
             <h2>Latest Updates on Archie</h2>
           </div>
-          <p>Follow along as we post milestones, clinical progress reports, and family moments.</p>
+          <div class="updates-aside">
+            <p>Follow along as we post milestones, clinical progress reports, and family moments.</p>
+            <div class="updates-nav" hidden>
+              <button class="updates-arrow" type="button" id="updates-prev" aria-label="Previous updates"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+              <button class="updates-arrow" type="button" id="updates-next" aria-label="Next updates"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
         </header>
 
         <!-- Updates are loaded from the family's Google Sheet (see updatesCsvUrl in script.js).
              To post an update, add a row to the sheet. No code changes needed. -->
-        <div class="cards-3" id="updates-list" aria-live="polite">
+        <div class="updates-track" id="updates-list" aria-live="polite" tabindex="0" role="region" aria-label="Family Journal updates">
           <p class="updates-empty">Loading updates…</p>
-        </div>
-        <div class="updates-more" hidden>
-          <button class="btn btn-navy btn-sm" type="button" id="updates-more-btn"></button>
         </div>
       </div>
     </section>

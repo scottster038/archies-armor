@@ -675,15 +675,44 @@ html.learn-open { overflow: hidden; }
 .update summary:hover { color: var(--gold-dark); }
 .update details p { margin: 0.75rem 0 0; font-size: 0.85rem; color: #475569; }
 .updates-empty {
-  grid-column: 1 / -1; margin: 0; padding: 2.5rem 1rem; text-align: center;
+  flex: 1 0 100%; margin: 0; padding: 2.5rem 1rem; text-align: center;
   background: #fff; border: 1px dashed var(--silver-light); border-radius: var(--radius);
   color: var(--text-muted);
 }
-.updates-more { text-align: center; margin-top: 2rem; }
-.updates-more .btn { border-radius: 999px; padding: 0.7rem 1.5rem; }
+/* All updates sit in one row that scrolls sideways: 3 cards on desktop, 2 on tablets,
+   and most of one on phones so the next card peeks in to hint there is more. */
+.updates-track {
+  --track-gap: 2rem;
+  display: flex; gap: var(--track-gap);
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory; scroll-padding: 0 2px;
+  padding: 0.25rem 2px 1.25rem; /* room for card shadows and the scrollbar */
+}
+.updates-track:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: var(--radius); }
+.updates-track > .card { flex: 0 0 calc((100% - 2 * var(--track-gap)) / 3); scroll-snap-align: start; }
 
+.updates-aside { display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem; }
+.updates-nav { display: flex; gap: 0.5rem; }
+.updates-nav[hidden] { display: none; }
+.updates-arrow {
+  width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
+  display: grid; place-items: center; font-size: 0.9rem;
+  background: var(--navy); color: #fff; transition: background 0.2s, opacity 0.2s;
+}
+.updates-arrow:hover:not(:disabled) { background: var(--navy-dark); }
+.updates-arrow:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.updates-arrow:disabled { opacity: 0.35; cursor: default; }
+
+@media (max-width: 900px) {
+  .updates-track { --track-gap: 1.25rem; }
+  .updates-track > .card { flex-basis: calc((100% - var(--track-gap)) / 2); }
+}
 @media (max-width: 760px) {
   .updates-head { flex-direction: column; align-items: flex-start; }
+  .updates-aside { align-items: flex-start; }
+}
+@media (max-width: 600px) {
+  .updates-track > .card { flex-basis: 85%; }
 }
 
 /* Donate */

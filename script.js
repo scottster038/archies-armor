@@ -23,9 +23,6 @@ const SITE = {
   // (File → Share → Publish to web → choose the sheet → "Comma-separated values (.csv)").
   // Columns: Date | Category | Title | Summary | Full update | Show
   updatesCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5RwyK5KhsUI01QID50X2IgGAEns9kwpPrDH2X863QbQrRCCBHzrlAemunXYzlGkmLikkZqwVRqMAh/pub?gid=0&single=true&output=csv",
-
-  // How many updates to show before the "View all updates" button.
-  updatesToShow: 3,
 };
 
 // Donate buttons → GoFundMe Pro donation pop-up (Rare Village's account)
@@ -166,8 +163,6 @@ function renderUpdate(u) {
 
 async function loadUpdates() {
   const list = document.getElementById("updates-list");
-  const moreWrap = document.querySelector(".updates-more");
-  const moreBtn = document.getElementById("updates-more-btn");
   const showMessage = (msg) => list.replaceChildren(el("p", "updates-empty", msg));
 
   if (!SITE.updatesCsvUrl) return showMessage("Updates coming soon. Check back for news on Archie’s journey.");
@@ -194,26 +189,49 @@ async function loadUpdates() {
       }))
       // A row appears when it has a title and Show is Yes (blank Show also counts as yes).
       .filter((u) => u.title && !["no", "n", "false", "hide"].includes(u.show))
-      // Oldest first, by the Date column; rows with no readable date go last.
-      .sort((a, b) => (a.date ?? Infinity) - (b.date ?? Infinity));
+      // Newest first, by the Date column; rows with no readable date go last.
+      .sort((a, b) => (b.date ?? -Infinity) - (a.date ?? -Infinity) || 0);
 
     if (!updates.length) return showMessage("Updates coming soon. Check back for news on Archie’s journey.");
 
-    const firstFew = updates.slice(0, SITE.updatesToShow);
-    list.replaceChildren(...firstFew.map(renderUpdate));
-
-    if (updates.length > firstFew.length) {
-      moreBtn.textContent = `View all updates (${updates.length})`;
-      moreWrap.hidden = false;
-      moreBtn.onclick = () => {
-        list.replaceChildren(...updates.map(renderUpdate));
-        moreWrap.hidden = true;
-      };
-    }
+    // All updates go in one row that scrolls left/right when there are more than fit.
+    list.replaceChildren(...updates.map(renderUpdate));
+    setUpUpdateArrows(list);
   } catch (err) {
     console.error("Could not load updates:", err);
     showMessage("Updates are temporarily unavailable. Please check back soon.");
   }
+}
+
+// Prev/next arrows scroll the updates row by one card. They are hidden when every
+// card already fits, and each one is disabled at its end of the row.
+function setUpUpdateArrows(list) {
+  const nav = document.querySelector(".updates-nav");
+  const prev = document.getElementById("updates-prev");
+  const next = document.getElementById("updates-next");
+  if (!nav || !prev || !next) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const step = () => {
+    const card = list.querySelector(".card");
+    const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+    return card ? card.getBoundingClientRect().width + gap : list.clientWidth;
+  };
+  const scrollByCards = (dir) =>
+    list.scrollBy({ left: dir * step(), behavior: reduceMotion.matches ? "auto" : "smooth" });
+
+  const update = () => {
+    const max = list.scrollWidth - list.clientWidth;
+    nav.hidden = max <= 1;
+    prev.disabled = list.scrollLeft <= 1;
+    next.disabled = list.scrollLeft >= max - 1;
+  };
+
+  prev.onclick = () => scrollByCards(-1);
+  next.onclick = () => scrollByCards(1);
+  list.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 }
 loadUpdates();
 
