@@ -11,9 +11,10 @@ const SITE = {
 
   // Fundraising numbers (plain numbers, no $ or commas), e.g. goal: 250000.
   // The stats, progress bar and goal amounts stay hidden until ALL THREE are set.
-  goal: null,
-  raised: null,
-  supporters: null,
+  // Update raised and supporters from the GoFundMe Pro campaign dashboard from time to time.
+  goal: 500000,
+  raised: 300,
+  supporters: 4,
 
   // Shows the "Contact Us" card when set, e.g. "family@example.com".
   contactEmail: "archiesarmor@gmail.com",
@@ -51,17 +52,21 @@ if (SITE.donateUrl) {
 if (SITE.goal && SITE.raised != null && SITE.supporters != null) {
   const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
   const percent = Math.min(100, Math.round((SITE.raised / SITE.goal) * 100));
+  // Early on, a small amount rounds to 0%. Show "<1%" instead, and keep a sliver of the
+  // bar filled, so the first gifts still show up as progress.
+  const started = SITE.raised > 0 && percent < 1;
+  const barWidth = started ? 2 : percent;
   const values = {
     goal: money(SITE.goal),
     raised: money(SITE.raised),
     supporters: SITE.supporters.toLocaleString("en-US"),
-    percent: percent + "%",
+    percent: started ? "<1%" : percent + "%",
   };
   document.querySelectorAll("[data-stat]").forEach((el) => {
     el.textContent = values[el.dataset.stat];
   });
   document.querySelectorAll("[data-progress]").forEach((el) => {
-    el.style.width = percent + "%";
+    el.style.width = barWidth + "%";
   });
   document.querySelectorAll("[data-fund-only]").forEach((el) => (el.hidden = false));
 }

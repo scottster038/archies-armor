@@ -2,3 +2,8 @@
 # Keep the README off the public website.
 exclude:
   - README.md
+# Jekyll skips folders that start with a dot, so list .well-known here to publish it.
+# It holds Apple Pay's domain file (apple-developer-merchantid-domain-association),
+# which lets the GoFundMe Pro donation form offer Apple Pay on iPhones.
+include:
+  - .well-known
