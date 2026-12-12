@@ -194,7 +194,8 @@ async function loadUpdates() {
       }))
       // A row appears when it has a title and Show is Yes (blank Show also counts as yes).
       .filter((u) => u.title && !["no", "n", "false", "hide"].includes(u.show))
-      .sort((a, b) => (b.date || 0) - (a.date || 0)); // newest first
+      // Oldest first, by the Date column; rows with no readable date go last.
+      .sort((a, b) => (a.date ?? Infinity) - (b.date ?? Infinity));
 
     if (!updates.length) return showMessage("Updates coming soon. Check back for news on Archie’s journey.");
 
