@@ -178,13 +178,31 @@ img { max-width: 100%; height: auto; display: block; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 
-.hero-stats {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
-  padding-top: 1.5rem; border-top: 1px solid rgba(51, 65, 85, 0.6);
+/* Goal tracker: one panel with the amounts, the progress bar, supporters and amount to go */
+.fund-tracker {
+  max-width: 36rem; padding: 1.5rem; text-align: left;
+  border-radius: var(--radius); border: 1px solid rgba(221, 185, 94, 0.45);
+  background: linear-gradient(180deg, rgba(221, 185, 94, 0.12), rgba(255, 255, 255, 0.04));
+  box-shadow: 0 0 0 4px rgba(221, 185, 94, 0.06), 0 20px 40px rgba(0, 0, 0, 0.25);
 }
+.fund-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.fund-percent {
+  padding: 0.25rem 0.75rem; border-radius: 999px; background: var(--gold); color: #0f172a;
+  font-size: 0.8rem; font-weight: 700; white-space: nowrap;
+}
+.fund-amounts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; margin: 0.75rem 0 1rem; }
+.fund-raised { font-size: clamp(2.25rem, 5vw, 3rem); font-weight: 800; line-height: 1; color: var(--gold-light); }
+.fund-of { font-size: 1.05rem; color: #cbd5e1; }
+.fund-of strong { color: #fff; }
+.progress-lg { height: 22px; padding: 3px; }
+.progress-lg .progress-fill { box-shadow: 0 0 14px rgba(221, 185, 94, 0.7); }
+.fund-bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem;
+  margin-top: 0.85rem; font-size: 0.95rem; color: #cbd5e1;
+}
+.fund-bottom strong { color: #fff; }
+.fund-bottom i { color: var(--gold); margin-right: 0.15rem; }
 .stat-label { display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; }
-.stat-value { display: block; font-size: 1.6rem; font-weight: 700; color: #fff; }
-.stat-value.gold { color: var(--gold-light); }
 
 .hero-card {
   position: relative;
@@ -217,8 +235,6 @@ img { max-width: 100%; height: auto; display: block; }
 .hero-card h2 { color: #fff; font-size: 1.6rem; margin-bottom: 0.5rem; }
 .hero-card p { color: #cbd5e1; font-size: 0.9rem; margin: 0; }
 
-.progress-block { margin-top: 1.5rem; text-align: left; }
-.progress-labels { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.35rem; }
 .progress { height: 12px; padding: 2px; border-radius: 999px; background: rgba(51, 65, 85, 0.8); border: 1px solid rgba(255,255,255,0.1); }
 .progress-fill { height: 100%; width: 0; border-radius: 999px; background: var(--gold-gradient); transition: width 1s ease; }
 
@@ -239,7 +255,6 @@ img { max-width: 100%; height: auto; display: block; }
   }
   .hero-card h2, .hero-card > p { grid-column: 2; }
   .hero-card > p { align-self: start; }
-  .progress-block { grid-column: 1 / -1; }
 }
 
 @media (max-width: 960px) {
@@ -248,12 +263,12 @@ img { max-width: 100%; height: auto; display: block; }
   /* Archie's photo card (photo, shield logo, "Fighting CACNA1A") comes first on
      phones and tablets, so it's the first thing visitors see */
   .hero-card { order: -1; }
-  .hero-lead, .verse { margin-left: auto; margin-right: auto; }
+  .hero-lead, .verse, .fund-tracker { margin-left: auto; margin-right: auto; }
   .hero-actions { justify-content: center; }
 }
 @media (max-width: 560px) {
   .hero-actions .btn { width: 100%; }
-  .stat-value { font-size: 1.25rem; }
+  .fund-tracker { padding: 1.25rem; }
   .hero-badge { right: 50%; transform: translateX(50%); white-space: nowrap; }
 }
 

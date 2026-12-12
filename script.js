@@ -60,6 +60,8 @@ if (SITE.goal && SITE.raised != null && SITE.supporters != null) {
     goal: money(SITE.goal),
     raised: money(SITE.raised),
     supporters: SITE.supporters.toLocaleString("en-US"),
+    "supporters-word": SITE.supporters === 1 ? "supporter" : "supporters",
+    remaining: money(Math.max(0, SITE.goal - SITE.raised)),
     percent: started ? "<1%" : percent + "%",
   };
   document.querySelectorAll("[data-stat]").forEach((el) => {
@@ -67,6 +69,10 @@ if (SITE.goal && SITE.raised != null && SITE.supporters != null) {
   });
   document.querySelectorAll("[data-progress]").forEach((el) => {
     el.style.width = barWidth + "%";
+  });
+  document.querySelectorAll("[data-progress-bar]").forEach((el) => {
+    el.setAttribute("aria-valuenow", percent);
+    el.setAttribute("aria-valuetext", values.raised + " raised of " + values.goal + " goal");
   });
   document.querySelectorAll("[data-fund-only]").forEach((el) => (el.hidden = false));
 }

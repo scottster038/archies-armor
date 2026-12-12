@@ -94,11 +94,24 @@
             <a class="btn btn-dark btn-lg" href="#story">Read Archie’s Story</a>
           </div>
 
-          <!-- Shown only once the numbers are filled in at the top of script.js -->
-          <div class="hero-stats" data-fund-only hidden>
-            <div><span class="stat-label">Fund Target</span><span class="stat-value" data-stat="goal"></span></div>
-            <div><span class="stat-label">Raised So Far</span><span class="stat-value gold" data-stat="raised"></span></div>
-            <div><span class="stat-label">Supporters</span><span class="stat-value" data-stat="supporters"></span></div>
+          <!-- Goal tracker: raised, goal, progress bar, supporters and amount to go, together.
+               Shown only once the numbers are filled in at the top of script.js -->
+          <div class="fund-tracker" data-fund-only hidden>
+            <div class="fund-top">
+              <span class="stat-label">Fundraising Progress</span>
+              <span class="fund-percent"><span data-stat="percent"></span> Complete</span>
+            </div>
+            <p class="fund-amounts">
+              <span class="fund-raised" data-stat="raised"></span>
+              <span class="fund-of">raised of <strong data-stat="goal"></strong> goal</span>
+            </p>
+            <div class="progress progress-lg" role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="100" data-progress-bar>
+              <div class="progress-fill" data-progress></div>
+            </div>
+            <div class="fund-bottom">
+              <span><i class="fa-solid fa-users" aria-hidden="true"></i> <strong data-stat="supporters"></strong> <span data-stat="supporters-word"></span></span>
+              <span><strong data-stat="remaining"></strong> to go</span>
+            </div>
           </div>
         </div>
 
@@ -111,14 +124,6 @@
           </div>
           <h2>Fighting CACNA1A</h2>
           <p>Custom oligonucleotide therapy (ASO) developed by the n-Lorem Foundation gives Archie a chance for a healthier future.</p>
-
-          <div class="progress-block" data-fund-only hidden>
-            <div class="progress-labels">
-              <span>Fundraising Progress</span>
-              <span class="gold"><span data-stat="percent"></span> Complete</span>
-            </div>
-            <div class="progress"><div class="progress-fill" data-progress></div></div>
-          </div>
         </div>
       </div>
     </section>
