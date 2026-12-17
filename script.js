@@ -12,7 +12,7 @@ const SITE = {
   // Fundraising numbers (plain numbers, no $ or commas), e.g. goal: 250000.
   // The stats, progress bar and goal amounts stay hidden until ALL THREE are set.
   // Update raised and supporters from the GoFundMe Pro campaign dashboard from time to time.
-  goal: 500000,
+  goal: 400000,
   raised: 841.76,
   supporters: 8,
 
