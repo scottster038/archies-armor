@@ -13,8 +13,8 @@ const SITE = {
   // The stats, progress bar and goal amounts stay hidden until ALL THREE are set.
   // Update raised and supporters from the GoFundMe Pro campaign dashboard from time to time.
   goal: 400000,
-  raised: 16092.55,
-  supporters: 133,
+  raised: 16430.04,
+  supporters: 137,
 
   // Shows the "Contact Us" card when set, e.g. "family@example.com".
   contactEmail: "archiesarmor@gmail.com",
